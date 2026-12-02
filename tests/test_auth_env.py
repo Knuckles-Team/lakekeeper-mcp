@@ -56,7 +56,7 @@ def test_token_mint_sends_explicit_scope(monkeypatch):
                 "scope": "lakekeeper profile",
             }
 
-    def _fake_post(url, data=None, timeout=None, verify=None):
+    def _fake_post(url, data=None, timeout=None, **kwargs):
         captured["url"] = url
         captured["data"] = data
         return _FakeResponse()

@@ -36,13 +36,15 @@ class ApiClientBase:
     than baked in once at construction time.
     """
 
+    DEFAULT_TIMEOUT_SECONDS = 30.0
+
     def __init__(
         self,
         base_url: str,
         token: str | None = None,
         token_provider: Callable[[], str] | None = None,
         tls_profile: ResolvedTLSProfile | None = None,
-        timeout: float = 30.0,
+        timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ):
         self.base_url = base_url.rstrip("/") + "/"
         self.token = token
@@ -51,6 +53,13 @@ class ApiClientBase:
         self._session = requests.Session()
         self.tls_profile = tls_profile or resolve_tls_profile("lakekeeper")
         self.tls_profile.configure_requests_session(self._session)
+
+    @staticmethod
+    def _mask_token(token: str) -> str:
+        """Return a masked version of the token for safe logging/display."""
+        if len(token) <= 8:
+            return "***"
+        return token[:4] + "..." + token[-4:]
 
     def _auth_header(self) -> dict[str, str]:
         if self.token_provider is not None:

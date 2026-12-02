@@ -86,7 +86,7 @@ class _TokenCache:
             )
         except requests.RequestException as exc:
             raise LakekeeperApiError(
-                f"Lakekeeper OAuth2 token mint failed (network): {exc}"
+                "Lakekeeper OAuth2 token mint failed: network error"
             ) from exc
 
         if response.status_code >= 400:
@@ -112,8 +112,7 @@ class _TokenCache:
             # granted scope diverges from what was requested — the exact
             # `scope=catalog` landmine this module exists to avoid.
             raise LakekeeperApiError(
-                f"Lakekeeper OAuth2 token was granted scope={granted_scope!r}, "
-                f"expected {self._scope!r} to be included"
+                f"Lakekeeper OAuth2 token scope mismatch: granted {len(granted_scope.split())} scope(s) found without expected {self._scope!r}"
             )
         ttl = float(
             payload.get("expires_in", _DEFAULT_TOKEN_TTL_S) or _DEFAULT_TOKEN_TTL_S
