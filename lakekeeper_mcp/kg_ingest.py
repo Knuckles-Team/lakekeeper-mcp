@@ -19,15 +19,17 @@ class federated by ``lakekeeper_mcp.ontology`` (``lakekeeper.ttl``). Batches at
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from fastmcp import FastMCP
 from pydantic import Field
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -38,7 +40,15 @@ from lakekeeper_mcp.auth import get_client
 
 logger = logging.getLogger("lakekeeper_mcp.kg")
 
-_BINDING = IngestBinding(connector="lakekeeper-mcp", stream="lakekeeper")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("lakekeeper-mcp", "lakekeeper")
 _BATCH_SIZE = 500
 
 _ENTITY_RESERVED_KEYS = frozenset({"id", "node_type"})
