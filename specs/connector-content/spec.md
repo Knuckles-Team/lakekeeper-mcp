@@ -1,5 +1,7 @@
 # CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.data.lakekeeper-mcp — lakekeeper-mcp
+
 Owner: lakekeeper-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
