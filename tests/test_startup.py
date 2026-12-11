@@ -2,9 +2,9 @@
 
 
 def test_startup():
-    import lakekeeper_mcp.api_client  # noqa: F401
-    import lakekeeper_mcp.auth  # noqa: F401
-    import lakekeeper_mcp.kg_ingest  # noqa: F401
-    import lakekeeper_mcp.mcp.mcp_lakekeeper  # noqa: F401
-    import lakekeeper_mcp.mcp_server  # noqa: F401
-    import lakekeeper_mcp.models  # noqa: F401
+    import lakekeeper_mcp.api_client
+    import lakekeeper_mcp.auth
+    import lakekeeper_mcp.kg_ingest
+    import lakekeeper_mcp.mcp.mcp_lakekeeper
+    import lakekeeper_mcp.mcp_server
+    import lakekeeper_mcp.models
