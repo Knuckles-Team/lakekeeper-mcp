@@ -290,7 +290,7 @@ def register_lakekeeper_tools(mcp: FastMCP) -> None:
         This tool DOES NOT execute ``expire_snapshots`` — it never has and
         never will run maintenance in-process (lane CA-40's explicit
         prohibited fallback). It names the delegate: Trino's
-        ``sql_trino_execute`` (``ALTER TABLE ... EXECUTE expire_snapshots(...)``)
+        ``trino_run_statement`` (``ALTER TABLE ... EXECUTE expire_snapshots(...)``)
         or Spark's ``spark_submit`` procedure call, once those MCPs exist
         (CA-41/CA-42 — 'ownership' matters here: only run this against a table
         this package's own ownership map does not mark as engine-owned).
@@ -305,7 +305,7 @@ def register_lakekeeper_tools(mcp: FastMCP) -> None:
         return {
             "namespace": namespace,
             "table": table,
-            "delegate_to": "trino-mcp (sql_trino_execute) or spark-mcp (spark_submit)",
+            "delegate_to": "trino-connector (trino_run_statement) or spark-mcp (spark_submit)",
             "suggested_call": (
                 f"ALTER TABLE lakehouse.{namespace}.{table} "
                 "EXECUTE expire_snapshots(retention_threshold => '7d')"
@@ -330,7 +330,7 @@ def register_lakekeeper_tools(mcp: FastMCP) -> None:
         return {
             "namespace": namespace,
             "table": table,
-            "delegate_to": "trino-mcp (sql_trino_execute) or spark-mcp (spark_submit)",
+            "delegate_to": "trino-connector (trino_run_statement) or spark-mcp (spark_submit)",
             "suggested_call": (
                 f"ALTER TABLE lakehouse.{namespace}.{table} EXECUTE optimize"
             ),
