@@ -10,9 +10,11 @@ Governing spec: [spec.md](spec.md).
 ## Row test entries
 
 - `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R003`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R004.1`: `tests/test_runtime_coverage.py::test_lakekeeper_universe_is_covered` (planned; the verification change adds the test): every operation of the pinned universe fixture maps to exactly one served tool, and the test fails while listing any uncovered operation.
 
 ## Failure modes
 
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R003` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R003` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
+| `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R004.1` | n/a: the test validates the pinned universe fixture before it maps anything | n/a: the test input is the pinned universe fixture; a missing fixture refuses the verification before any claim is made | n/a: the verification is a single test pass over a static registry; no runtime state | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R004.1` (a partially mapped surface fails the test; coverage is all-or-nothing) | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R004.1` (the mapping is deterministic: same fixture and registry, same result) | n/a: no runtime limit; the fixture is bounded by the pinned universe | n/a: the tool surface is the boundary; the verification reads the registry, not the server | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R004.1` (a new upstream version re-extracts the fixture and re-proves the row) |
