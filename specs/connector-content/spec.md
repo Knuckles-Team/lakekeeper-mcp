@@ -50,3 +50,28 @@ The `lakekeeper-mcp` server serves its packaged skills, prompts and ontology to 
 |---|---|---|---|---|
 | FR-001 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+## Cross-connector use cases
+
+The lakekeeper-mcp connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served lake warehouse records do the fleet's warehouse queries cover?
+
+- Join keys: the served lake warehouse identity to the warehouse catalog it rolls up onto.
+- OWL: :LakeWarehouse rdfs:subClassOf core:Warehouse.
+- SHACL: every served lake warehouse resolves to its declared core:Warehouse parent.
+- UQL: SELECT ?x WHERE { ?x a lakekeeper:LakeWarehouse }.
+
+### CQ-2 Which served iceberg catalog records do the fleet's data catalog queries cover?
+
+- Join keys: the served iceberg catalog identity to the data catalog catalog it rolls up onto.
+- OWL: :IcebergCatalog rdfs:subClassOf core:DataCatalog.
+- SHACL: every served iceberg catalog resolves to its declared core:DataCatalog parent.
+- UQL: SELECT ?x WHERE { ?x a lakekeeper:IcebergCatalog }.
+
+### CQ-3 Which served iceberg namespace records do the fleet's collection queries cover?
+
+- Join keys: the served iceberg namespace identity to the collection catalog it rolls up onto.
+- OWL: :IcebergNamespace rdfs:subClassOf core:Collection.
+- SHACL: every served iceberg namespace resolves to its declared core:Collection parent.
+- UQL: SELECT ?x WHERE { ?x a lakekeeper:IcebergNamespace }.
