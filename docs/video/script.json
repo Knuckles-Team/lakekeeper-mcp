@@ -1,0 +1,27 @@
+{
+  "topic": "lakekeeper-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Format code using ruff format ."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "lakekeeper-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Lint code using ruff check ."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Validate type-safety with mypy ."
+    }
+  ]
+}
