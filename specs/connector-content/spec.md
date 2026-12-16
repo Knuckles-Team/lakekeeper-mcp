@@ -75,3 +75,5 @@ The lakekeeper-mcp connector's served record classes join with the classes other
 - OWL: :IcebergNamespace rdfs:subClassOf core:Collection.
 - SHACL: every served iceberg namespace resolves to its declared core:Collection parent.
 - UQL: SELECT ?x WHERE { ?x a lakekeeper:IcebergNamespace }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).
