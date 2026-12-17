@@ -53,6 +53,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R001`: the `lakekeeper-mcp` console script (`scion_sdk.cli:serve`) loads the `scion_sdk.connector` entry point `lakekeeper_mcp:connector` (`lakekeeper_mcp/__init__.py:8`), which the SDK `build_server` turns into the served MCP server and its resources and prompts.
+2. `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `lakekeeper_mcp/prompts/lakekeeper-mcp-data-platform-engineer.json` served by the SDK from the package.
+3. `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `lakekeeper_mcp/prompts/lakekeeper-mcp-data-steward.json` served by the SDK from the package.
+4. `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `lakekeeper_mcp/prompts/lakekeeper-mcp-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
