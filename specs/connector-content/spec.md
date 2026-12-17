@@ -37,6 +37,7 @@ The `lakekeeper-mcp` server serves its packaged skills, prompts and ontology to 
 - **FR-003**: Data platform engineer agent. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R006`.
 - **FR-004**: Data steward agent. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007`.
 - **FR-005**: Lakekeeper operator agent: inspect and govern the Iceberg catalog served by Lakekeeper. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Success Criteria
 
@@ -44,6 +45,7 @@ The `lakekeeper-mcp` server serves its packaged skills, prompts and ontology to 
 - **SC-002**: The prompt `lakekeeper-mcp-data-platform-engineer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R006`.
 - **SC-003**: The prompt `lakekeeper-mcp-data-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007`.
 - **SC-004**: The prompt `lakekeeper-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-005**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Assumptions
 
@@ -59,6 +61,7 @@ The `lakekeeper-mcp` server serves its packaged skills, prompts and ontology to 
 | FR-003 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009` | plan.md Production caller chain | T-006 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |
 
 ## Cross-connector use cases
 
