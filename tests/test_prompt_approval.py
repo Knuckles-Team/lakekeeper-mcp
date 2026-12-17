@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009")]
+pytestmark = [pytest.mark.spec("CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "lakekeeper_mcp" / "prompts"
 MARK = "Changes and approval:"
