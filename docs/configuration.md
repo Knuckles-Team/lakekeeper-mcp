@@ -1,10 +1,23 @@
 # Configuration
 
-See the [README's Environment Variables table](../README.md#environment-variables)
-for the full, authoritative list — the code (`auth.py`, `mcp/mcp_lakekeeper.py`,
-`kg_ingest.py`) is the source of truth; `.env.example`, every `mcp_config*.json`,
-`docker/*compose*.yml`, and this table must all match it exactly (enforced by
-`python -m scion_sdk.mcp.check_env_var_drift --check`).
+The code (`auth.py`, `mcp/mcp_lakekeeper.py`, `kg_ingest.py`) is the source of
+truth for every setting below. Transport, port, tool-mode and telemetry settings
+shared by every connector come from the SDK.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LAKEKEEPER_URL` | `http://localhost:8181` | Bare Lakekeeper origin, never including `/catalog` (see below). |
+| `LAKEKEEPER_WAREHOUSE` | empty | Default warehouse; every tool and the catalog ingest also accept an explicit `warehouse` argument. |
+| `LAKEKEEPER_SERVICE_CLIENT_ID` | `lakekeeper-service` | Client-credentials client id. |
+| `LAKEKEEPER_SERVICE_CLIENT_SECRET` | none | Client-credentials secret. Required: without it no token is minted and calls fail. |
+| `LAKEKEEPER_OAUTH_SCOPE` | `lakekeeper` | Scope requested for the token. Never leave it at the shared-client default `catalog`. |
+| `LAKEKEEPER_OAUTH_TOKEN_URL` | derived | Full token URL; takes precedence over the Keycloak derivation. |
+| `LAKEKEEPER_KEYCLOAK_URL` | `http://localhost:8080` | Keycloak base URL used to derive the token URL. |
+| `LAKEKEEPER_KEYCLOAK_REALM` | `homelab` | Realm used to derive the token URL: `<url>/realms/<realm>/protocol/openid-connect/token`. |
+| `LAKEKEEPER_TLS_PROFILE` / `LAKEKEEPER_TLS_PROFILE_REF` | none | Named outbound TLS trust policy, applied to both the catalog client and the token request. |
+
+Tokens are minted per process with the client-credentials grant, cached, and
+refreshed shortly before they expire; there is no static token setting.
 
 ## The `scope=lakekeeper` landmine
 
@@ -26,9 +39,6 @@ misconfiguration and presents as a confusing 404, not an auth error.
 
 ## TLS
 
-`LAKEKEEPER_TLS_PROFILE`/`LAKEKEEPER_TLS_PROFILE_REF` select a named outbound
-TLS trust policy (via `scion_sdk.core.transport_security`). The
-homelab's internal CA (`homelab-arpa-ca`) is trusted fleet-wide via the
-`homelab-ca-bundle` ConfigMap mount; Lakekeeper itself is served over plain
-HTTP at the ingress (`http://localhost:8181`) — only Keycloak enforces a
-TLS redirect.
+`LAKEKEEPER_TLS_PROFILE` and `LAKEKEEPER_TLS_PROFILE_REF` select a named outbound
+TLS trust policy (resolved through `scion_sdk.tls`). Use it when Lakekeeper or
+Keycloak is served with a certificate from a private CA.

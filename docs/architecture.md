@@ -2,6 +2,16 @@
 
 ## Layers
 
+- `api/api_client_lakekeeper.py` holds `LakekeeperApi`, a thin `requests`-based
+  client over the fail-closed HTTP layer in `api/api_client_base.py`.
+- `auth.py` mints and caches short-lived Keycloak client-credentials tokens with
+  `scope=lakekeeper` set explicitly.
+- `mcp/mcp_lakekeeper.py` registers the tools in five groups: `catalog`,
+  `warehouse`, `ownership`, `maintenance` and `events`.
+- `kg_ingest.py` exposes `ingest_entities` and `ingest_catalog` for the
+  `lakekeeper_ingest_catalog` tool, which pushes a warehouse's catalog into the
+  knowledge graph as typed nodes.
+
 ## Why a direct REST client, not `pyiceberg`
 
 Lakekeeper's REST surface is the standard Iceberg REST Catalog spec
