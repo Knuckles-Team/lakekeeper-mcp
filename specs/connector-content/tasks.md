@@ -13,3 +13,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R007 Data steward agent.
 - [ ] T008 [US1] CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R008 Lakekeeper operator agent: inspect and govern the Iceberg catalog served by Lakekeeper.
 - [ ] T009 [US1] CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
+- [ ] T010 [US1] CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011 Every prompt states what it changes and waits for approval on each destructive tool it names.
+- [ ] T011 [US1] CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011 Every hand-written tool states its effect: read, write or destructive.
