@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R010)."""
+"""Every hand-written tool states its effect (CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R010")
+pytestmark = pytest.mark.spec("CONN-LAKEKEEPER-MCP-CONNECTOR-CONTENT-R011")
 
 PACKAGE = "lakekeeper_mcp"
 

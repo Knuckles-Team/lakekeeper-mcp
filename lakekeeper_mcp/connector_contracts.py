@@ -505,6 +505,7 @@ EFFECTS = {
     "lakekeeper_get_ownership": "read",
     "lakekeeper_get_table": "read",
     "lakekeeper_get_warehouse": "read",
+    "lakekeeper_ingest_catalog": "write",
     "lakekeeper_list_namespaces": "read",
     "lakekeeper_list_schema_versions": "read",
     "lakekeeper_list_snapshots": "read",
