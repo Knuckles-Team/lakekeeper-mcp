@@ -495,3 +495,22 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "lakekeeper_cloudevents_status": "read",
+    "lakekeeper_config": "read",
+    "lakekeeper_get_namespace": "read",
+    "lakekeeper_get_ownership": "read",
+    "lakekeeper_get_table": "read",
+    "lakekeeper_get_warehouse": "read",
+    "lakekeeper_list_namespaces": "read",
+    "lakekeeper_list_schema_versions": "read",
+    "lakekeeper_list_snapshots": "read",
+    "lakekeeper_list_tables": "read",
+    "lakekeeper_list_warehouses": "read",
+    "lakekeeper_maintenance_status": "read",
+    "lakekeeper_request_compaction": "read",
+    "lakekeeper_request_expire_snapshots": "read",
+}
