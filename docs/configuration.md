@@ -1,6 +1,6 @@
 # Configuration
 
-See the [README's Environment Variables table](../README.md#environment-variables)
+See the [README's Environment Variables table](https://github.com/Knuckles-Team/lakekeeper-mcp/blob/main/README.md#environment-variables)
 for the full, authoritative list — the code (`auth.py`, `mcp/mcp_lakekeeper.py`,
 `kg_ingest.py`) is the source of truth; `.env.example`, every `mcp_config*.json`,
 `docker/*compose*.yml`, and this table must all match it exactly (enforced by

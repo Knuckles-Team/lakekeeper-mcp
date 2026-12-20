@@ -1,4 +1,7 @@
 # Lakekeeper Mcp
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/lakekeeper--mcp-blue)](https://knuckles-team.github.io/lakekeeper-mcp/) [![Canopy](https://img.shields.io/badge/canopy-lakekeeper--mcp-green)](https://knuckles-team.github.io/architecture/#repo=lakekeeper-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## CLI or API | MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/lakekeeper-mcp)
